@@ -71,7 +71,7 @@ h3 {
   position: absolute;
   top: -10%;
   color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 0 6px rgba(3, 60, 55, 0.466);
+  text-shadow: 0 0 6px rgba(0, 69, 63, 0.466);
   animation: snowfall 12s linear infinite;
 }
 
