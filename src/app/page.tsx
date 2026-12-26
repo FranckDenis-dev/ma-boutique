@@ -40,62 +40,120 @@ export default function Home() {
             fill="none"
             aria-hidden="true"
           >
-            <path
-              d="M10 16h28l-2 24H12L10 16Z"
-              fill="currentColor"
-              fillOpacity=".18"
+            <circle
+              className="logo-orbit"
+              cx="24"
+              cy="24"
+              r="20"
               stroke="currentColor"
-              strokeWidth="3"
+              strokeWidth="2"
+              strokeDasharray="3 4"
+            />
+            <path
+              d="M12 14h24v15H12z"
+              stroke="currentColor"
+              strokeWidth="2.5"
               strokeLinejoin="round"
             />
             <path
-              d="M18 20v-5a6 6 0 0 1 12 0v5"
+              d="M19 35h10M24 29v6"
               stroke="currentColor"
-              strokeWidth="3"
+              strokeWidth="2.5"
               strokeLinecap="round"
             />
-            <circle cx="24" cy="29" r="5" fill="currentColor" />
+            <path
+              d="m20 19-4 3 4 3M28 19l4 3-4 3M26 17l-4 10"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="24" cy="24" r="2" fill="currentColor" />
           </svg>
           <h1
             className="text-5xl font-bold"
           >
-            Denis Boutique
+            AllPrograms 
           </h1>
         </div>
         <p className="mt-6 text-lg text-slate-600">
-          Commandez vos produits préférés et payez par Mobile Money, en quelques clics.
+          Resolution de tous vos problemes dans le domaine du digital.
         </p>
-        <a
-          href="https://wa.me/237653456034"
-          className="mt-10 inline-block rounded-full bg-teal-600 px-6 py-3 font-semibold text-white hover:bg-teal-500"
-        >
-          Nous écrire sur WhatsApp
-        </a>
+        <section className="mt-16" aria-labelledby="nos-services">
+          <h2
+            id="nos-services"
+            className="text-3xl font-bold text-teal-700"
+          >
+            Nos services
+          </h2>
+
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <article className="rounded-2xl border border-teal-200 bg-teal-50 p-6">
+              <h3 className="text-xl font-semibold text-teal-700">
+                Création d&apos;applications
+              </h3>
+              <p className="mt-3 text-slate-600">
+                Nous créons des applications adaptées à vos besoins pour faciliter
+                votre activité au quotidien.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-teal-200 bg-teal-50 p-6">
+              <h3 className="text-xl font-semibold text-teal-700">
+                Développement de sites web
+              </h3>
+              <p className="mt-3 text-slate-600">
+                Nous concevons des sites modernes, rapides et faciles à utiliser
+                sur tous les appareils.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-teal-200 bg-teal-50 p-6">
+              <h3 className="text-xl font-semibold text-teal-700">
+                Design et infographie
+              </h3>
+              <p className="mt-3 text-slate-600">
+                Nous réalisons des visuels attractifs pour renforcer l&apos;image
+                de votre marque.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-teal-200 bg-teal-50 p-6">
+              <h3 className="text-xl font-semibold text-teal-700">
+                Formations
+              </h3>
+              <p className="mt-3 text-slate-600">
+                Nous proposons des formations pratiques pour vous aider à
+                maîtriser les outils numériques.
+              </p>
+            </article>
+          </div>
+        </section>
 
         <section className="mt-16" aria-labelledby="pourquoi-nous-choisir">
           <h2
             id="pourquoi-nous-choisir"
             className="text-3xl font-bold text-teal-700"
           >
-            Pourquoi commander chez nous
+            Pourquoi travailler avec nous ?
           </h2>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
             <article className="rounded-2xl border border-teal-200 bg-teal-50 p-6">
               <h3 className="text-xl font-semibold text-teal-700">
-                Livraison rapide
+                Services professionels et de qualité !
               </h3>
               <p className="mt-3 text-slate-600">
-                Recevez vos commandes rapidement, partout où vous êtes.
+                Nous vous assurons la fiabilité et l&apos;efficacité de nos solutions digitales !
               </p>
             </article>
 
             <article className="rounded-2xl border border-teal-200 bg-teal-50 p-6">
               <h3 className="text-xl font-semibold text-teal-700">
-                Paiement Mobile Money
+                Services livré dans les plus brefs délai !
               </h3>
               <p className="mt-3 text-slate-600">
-                Payez facilement et en toute sécurité avec Mobile Money.
+                Nous travaillons selons vos exigences et faisons de vos preoccupations notre priorité.
               </p>
             </article>
 
@@ -104,11 +162,18 @@ export default function Home() {
                 Service client sur WhatsApp
               </h3>
               <p className="mt-3 text-slate-600">
-                Notre équipe vous répond directement sur WhatsApp.
+                Nous sommes toujours disponible pour vous meme après livraison de nos services.
               </p>
             </article>
           </div>
         </section>
+
+        <a
+          href="https://wa.me/237653456034"
+          className="mt-10 inline-block rounded-full bg-teal-600 px-6 py-3 font-semibold text-white hover:bg-teal-500"
+        >
+          Contactez nous via WhatsApp
+        </a>
 
         <p className="mt-16 text-sm text-slate-500">
           Créé par Franck Denisson pendant le bootcamp Unitechs

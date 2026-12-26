@@ -47,6 +47,18 @@ h3 {
   font-family: "Bricolage Grotesque", sans-serif;
 }
 
+.logo-orbit {
+  animation: logo-spin 12s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes logo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .snowfall {
   position: fixed;
   inset: 0;
@@ -78,6 +90,10 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo-orbit {
+    animation: none;
+  }
+
   .snowflake {
     animation: none;
     display: none;
