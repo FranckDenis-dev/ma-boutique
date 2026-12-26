@@ -1,69 +1,119 @@
-import Image from "next/image";
+import type { CSSProperties } from "react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="min-h-screen bg-blue-400 text-slate-950">
+      <div className="snowfall" aria-hidden="true">
+        {Array.from({ length: 40 }, (_, index) => {
+          const size = 10 + (index % 15);
+          const duration = 18 - (size - 10) * 0.55;
+
+          return (
+            <span
+              key={index}
+              className="snowflake"
+              style={
+                {
+                  left: `${(index * 37) % 100}%`,
+                  animationDuration: `${duration}s`,
+                  animationDelay: `-${(index / 40) * duration}s`,
+                  fontSize: `${size}px`,
+                  "--flake-sway": `${20 + (index % 9) * 7}px`,
+                  "--flake-drift": `${-35 + (index % 11) * 7}px`,
+                } as CSSProperties
+              }
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+              ❄
+            </span>
+          );
+        })}
+      </div>
+
+      <section className="mx-auto max-w-3xl px-6 py-24">
+        <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">
+          Bientôt en ligne
+        </p>
+        <div className="mt-4 flex items-center gap-4">
+          <svg
+            className="h-14 w-14 shrink-0 text-teal-700"
+            viewBox="0 0 48 48"
+            fill="none"
+            aria-hidden="true"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <path
+              d="M10 16h28l-2 24H12L10 16Z"
+              fill="currentColor"
+              fillOpacity=".18"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinejoin="round"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <path
+              d="M18 20v-5a6 6 0 0 1 12 0v5"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <circle cx="24" cy="29" r="5" fill="currentColor" />
+          </svg>
+          <h1
+            className="text-5xl font-bold"
           >
-            Documentation
-          </a>
+            Denis Boutique
+          </h1>
         </div>
-      </main>
-    </div>
+        <p className="mt-6 text-lg text-slate-600">
+          Commandez vos produits préférés et payez par Mobile Money, en quelques clics.
+        </p>
+        <a
+          href="https://wa.me/237653456034"
+          className="mt-10 inline-block rounded-full bg-teal-600 px-6 py-3 font-semibold text-white hover:bg-teal-500"
+        >
+          Nous écrire sur WhatsApp
+        </a>
+
+        <section className="mt-16" aria-labelledby="pourquoi-nous-choisir">
+          <h2
+            id="pourquoi-nous-choisir"
+            className="text-3xl font-bold text-teal-700"
+          >
+            Pourquoi commander chez nous
+          </h2>
+
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            <article className="rounded-2xl border border-teal-200 bg-teal-50 p-6">
+              <h3 className="text-xl font-semibold text-teal-700">
+                Livraison rapide
+              </h3>
+              <p className="mt-3 text-slate-600">
+                Recevez vos commandes rapidement, partout où vous êtes.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-teal-200 bg-teal-50 p-6">
+              <h3 className="text-xl font-semibold text-teal-700">
+                Paiement Mobile Money
+              </h3>
+              <p className="mt-3 text-slate-600">
+                Payez facilement et en toute sécurité avec Mobile Money.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-teal-200 bg-teal-50 p-6">
+              <h3 className="text-xl font-semibold text-teal-700">
+                Service client sur WhatsApp
+              </h3>
+              <p className="mt-3 text-slate-600">
+                Notre équipe vous répond directement sur WhatsApp.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <p className="mt-16 text-sm text-slate-500">
+          Créé par Franck Denisson pendant le bootcamp Unitechs
+        </p>
+      </section>
+    </main>
   );
 }
