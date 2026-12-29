@@ -19,6 +19,57 @@ const appliances: ApplianceType[] = [
 
 const bottomAppliances: ApplianceType[] = [...appliances].reverse();
 
+const applianceProducts = [
+  {
+    type: "washing-machine" as ApplianceType,
+    name: "Lave-linge",
+    description: "Lavage automatique pour le quotidien.",
+    price: 180000,
+    characteristics: ["Capacité 8 kg", "Essorage 1200 tr/min", "Classe énergétique A"],
+    photo: "/Images.svg/washing-machine.jpg",
+  },
+  {
+    type: "fridge" as ApplianceType,
+    name: "Réfrigérateur",
+    description: "Conservation fraîche et rangement pratique.",
+    price: 250000,
+    characteristics: ["Capacité 350 L", "Froid ventilé", "Congélateur intégré"],
+    photo: "/Images.svg/fridge.jpg",
+  },
+  {
+    type: "microwave" as ApplianceType,
+    name: "Micro-ondes",
+    description: "Réchauffage rapide des repas.",
+    price: 45000,
+    characteristics: ["Capacité 20 L", "Puissance 700 W", "Décongélation rapide"],
+    photo: "/Images.svg/microwave.jpg",
+  },
+  {
+    type: "vacuum" as ApplianceType,
+    name: "Aspirateur",
+    description: "Nettoyage facile des sols et surfaces.",
+    price: 55000,
+    characteristics: ["Sans fil", "Autonomie 40 min", "Filtration HEPA"],
+    photo: "/Images.svg/vacuum.jpg",
+  },
+  {
+    type: "toaster" as ApplianceType,
+    name: "Grille-pain",
+    description: "Pain grillé chaud en quelques minutes.",
+    price: 18000,
+    characteristics: ["2 tranches", "Réglage 7 niveaux", "Arrêt automatique"],
+    photo: "/Images.svg/toaster.jpg",
+  },
+  {
+    type: "iron" as ApplianceType,
+    name: "Fer à repasser",
+    description: "Repassage simple pour des vêtements nets.",
+    price: 12000,
+    characteristics: ["Puissance 2200 W", "Semelle céramique", "Jet vapeur"],
+    photo: "/Images.svg/iron.jpg",
+  },
+];
+
 function ApplianceIcon({ type }: { type: ApplianceType }) {
   let icon;
 
@@ -96,7 +147,7 @@ function ApplianceIcon({ type }: { type: ApplianceType }) {
 
 export default function Home() {
   return (
-    <main className="boutique-page min-h-screen bg-blue-500 text-slate-900">
+    <main className="boutique-page min-h-screen bg-[#07152d] text-slate-100">
       <div className="snowfall" aria-hidden="true">
         {Array.from({ length: 40 }, (_, index) => {
           const seed = (index * 37 + 11) % 97;
@@ -267,12 +318,12 @@ export default function Home() {
       `}</style>
 
       <section className="mx-auto max-w-3xl px-6 py-24">
-        <p className="text-sm font-semibold uppercase tracking-widest text-slate-900">
+        <p className="text-sm font-semibold uppercase tracking-widest text-slate-100">
           Bientôt en ligne
         </p>
         <h1 className="mt-4 flex items-center gap-4 text-5xl font-bold">
           <svg
-            className="h-14 w-14 shrink-0 text-slate-900"
+            className="h-14 w-14 shrink-0 text-slate-100"
             viewBox="0 0 64 64"
             fill="none"
             aria-hidden="true"
@@ -307,7 +358,7 @@ export default function Home() {
           <span>Denis Boutique</span>
         </h1>
         <div className="mt-6 w-full">
-          <div className="relative flex aspect-[2/1] items-center justify-center overflow-hidden rounded-2xl border border-emerald-500/30 bg-blue-300 text-center text-3xl font-bold text-slate-900 sm:text-4xl md:text-5xl">
+          <div className="relative flex aspect-[2/1] items-center justify-center overflow-hidden rounded-2xl border border-emerald-500/30 bg-gray-700 text-center text-3xl font-bold text-slate-100 sm:text-4xl md:text-5xl">
             <div
               aria-hidden="true"
               className="appliance-row appliance-row-top"
@@ -420,55 +471,117 @@ export default function Home() {
             </span>
           </div>
         </div>
-        <p className="mt-6 text-lg text-slate-900">
+        <p className="mt-6 text-center text-lg text-slate-100">
+          Vos appareils électroménagers de qualité, à des prix favorables, pour
+          vous faciliter la vie au quotidien.
+        </p>
+        <section
+          className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          aria-label="Appareils électroménagers courants"
+        >
+          {applianceProducts.map((product) => (
+            <article
+              key={product.type}
+              className="flex min-h-[390px] flex-col overflow-hidden rounded-2xl border border-emerald-500/30 bg-gray-700"
+            >
+              <img
+                src={product.photo}
+                alt={product.name}
+                loading="lazy"
+                className="h-44 w-full object-cover"
+              />
+              <div className="flex flex-1 flex-col p-5">
+                <h2 className="text-xl font-semibold text-slate-100">
+                  {product.name}
+                </h2>
+                <p className="mt-2 text-xs text-slate-100">
+                  {product.description}
+                </p>
+                <ul className="mt-3 space-y-1 text-xs text-slate-100">
+                  {product.characteristics.map((characteristic) => (
+                    <li key={characteristic}>• {characteristic}</li>
+                  ))}
+                </ul>
+                <div className="mt-5 flex items-end justify-between gap-3">
+                  <p className="text-sm font-semibold text-slate-100">
+                    {product.price.toLocaleString("fr-FR")} FCFA
+                  </p>
+                  <button
+                    type="button"
+                    aria-label={`Ajouter ${product.name} au cadi`}
+                    className="inline-flex items-center gap-2 rounded-full bg-sky-300 px-4 py-2 text-xs font-semibold text-slate-900 hover:bg-sky-200"
+                  >
+                    <svg
+                      className="h-4 w-4 shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="9" cy="20" r="1" />
+                      <circle cx="19" cy="20" r="1" />
+                      <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6" />
+                    </svg>
+                    Ajouter au cadi
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </section>
+        <p className="mt-6 text-lg text-slate-100">
           Commandez vos produits préférés et payez par Mobile Money, en quelques clics.
         </p>
-        <a
-          href="https://wa.me/237653456034"
-          className="mt-10 inline-block rounded-full bg-emerald-500 px-6 py-3 font-semibold text-slate-900 hover:bg-emerald-400"
-        >
-          Nous écrire sur WhatsApp
-        </a>
-
         <section className="mt-16" aria-labelledby="pourquoi-nous-choisir">
           <h2
             id="pourquoi-nous-choisir"
-            className="text-3xl font-bold text-slate-900"
+            className="text-3xl font-bold text-slate-100"
           >
             Pourquoi commander chez nous
           </h2>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            <article className="rounded-2xl border border-emerald-500/30 bg-blue-300 p-6">
-              <h3 className="text-xl font-semibold text-slate-900">
+            <article className="rounded-2xl border border-emerald-500/30 bg-gray-700 p-6">
+              <h3 className="text-xl font-semibold text-slate-100">
                 Livraison rapide
               </h3>
-              <p className="mt-3 text-slate-900">
+              <p className="mt-3 text-slate-100">
                 Recevez vos commandes rapidement et sans complication.
               </p>
             </article>
 
-            <article className="rounded-2xl border border-emerald-500/30 bg-blue-300 p-6">
-              <h3 className="text-xl font-semibold text-slate-900">
+            <article className="rounded-2xl border border-emerald-500/30 bg-gray-700 p-6">
+              <h3 className="text-xl font-semibold text-slate-100">
                 Paiement Mobile Money
               </h3>
-              <p className="mt-3 text-slate-900">
+              <p className="mt-3 text-slate-100">
                 Payez facilement avec votre service Mobile Money préféré.
               </p>
             </article>
 
-            <article className="rounded-2xl border border-emerald-500/30 bg-blue-300 p-6">
-              <h3 className="text-xl font-semibold text-slate-900">
+            <article className="rounded-2xl border border-emerald-500/30 bg-gray-700 p-6">
+              <h3 className="text-xl font-semibold text-slate-100">
                 Service client sur WhatsApp
               </h3>
-              <p className="mt-3 text-slate-900">
+              <p className="mt-3 text-slate-100">
                 Contactez-nous directement sur WhatsApp pour toute question.
               </p>
             </article>
           </div>
         </section>
 
-        <p className="mt-16 text-sm text-slate-900">
+        <div className="mt-16 flex justify-center">
+          <a
+            href="https://wa.me/237653456034"
+            className="inline-block rounded-full bg-emerald-500 px-6 py-3 font-semibold text-slate-900 hover:bg-emerald-400"
+          >
+            Nous écrire sur WhatsApp
+          </a>
+        </div>
+        <p className="mt-6 text-sm text-slate-100">
           Créé par Franck Denis pendant le bootcamp Unitechs
         </p>
       </section>
