@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 type ApplianceType =
   | "washing-machine"
   | "fridge"
@@ -148,38 +146,6 @@ function ApplianceIcon({ type }: { type: ApplianceType }) {
 export default function Home() {
   return (
     <main className="boutique-page min-h-screen bg-[#07152d] text-slate-100">
-      <div className="snowfall" aria-hidden="true">
-        {Array.from({ length: 40 }, (_, index) => {
-          const seed = (index * 37 + 11) % 97;
-          const size = 10 + (seed % 15);
-          const duration =
-            18 - (size - 10) * 0.55 + ((seed * 13) % 7) * 0.12;
-          const direction = seed % 2 === 0 ? 1 : -1;
-
-          return (
-            <span
-              key={index}
-              className="snowflake"
-              style={
-                {
-                  left: `${(seed * 29) % 100}%`,
-                  animationDuration: `${duration}s`,
-                  animationDelay: `-${(seed / 97) * duration}s`,
-                  fontSize: `${size}px`,
-                  opacity: `${0.55 + (seed % 5) * 0.08}`,
-                  "--flake-sway": `${20 + (seed % 9) * 7}px`,
-                  "--flake-drift": `${-35 + (seed % 11) * 7}px`,
-                  "--flake-half-spin": `${direction * 180}deg`,
-                  "--flake-spin": `${direction * 360}deg`,
-                } as CSSProperties
-              }
-            >
-              ❄
-            </span>
-          );
-        })}
-      </div>
-
       <style>{`
         @font-face {
           font-family: "Bricolage Grotesque";
@@ -207,47 +173,6 @@ export default function Home() {
           font-family: "Bricolage Grotesque", sans-serif;
           letter-spacing: -0.02em;
           text-wrap: balance;
-        }
-
-        .snowfall {
-          position: fixed;
-          inset: 0;
-          z-index: 50;
-          overflow: hidden;
-          pointer-events: none;
-        }
-
-        .snowflake {
-          position: absolute;
-          top: -10%;
-          color: rgba(255, 255, 255, 0.9);
-          text-shadow: 0 0 6px rgba(0, 69, 63, 0.466);
-          animation-name: snowfall;
-          animation-timing-function: linear;
-          animation-iteration-count: infinite;
-        }
-
-        @keyframes snowfall {
-          0% {
-            transform: translate3d(0, -10vh, 0) rotate(0deg);
-          }
-
-          50% {
-            transform: translate3d(var(--flake-sway), 55vh, 0)
-              rotate(var(--flake-half-spin));
-          }
-
-          100% {
-            transform: translate3d(var(--flake-drift), 115vh, 0)
-              rotate(var(--flake-spin));
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .snowflake {
-            animation: none;
-            display: none;
-          }
         }
 
         .appliance-row {
