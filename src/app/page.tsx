@@ -1,5 +1,99 @@
 import type { CSSProperties } from "react";
 
+type ApplianceType =
+  | "washing-machine"
+  | "fridge"
+  | "microwave"
+  | "vacuum"
+  | "toaster"
+  | "iron";
+
+const appliances: ApplianceType[] = [
+  "washing-machine",
+  "fridge",
+  "microwave",
+  "vacuum",
+  "toaster",
+  "iron",
+];
+
+const bottomAppliances: ApplianceType[] = [...appliances].reverse();
+
+function ApplianceIcon({ type }: { type: ApplianceType }) {
+  let icon;
+
+  switch (type) {
+    case "washing-machine":
+      icon = (
+        <>
+          <rect x="8" y="4" width="48" height="56" rx="4" />
+          <path d="M8 17h48M17 10h8" />
+          <circle cx="32" cy="38" r="13" />
+          <path d="M24 38c2-5 6-7 10-7 4 0 7 2 9 5" />
+        </>
+      );
+      break;
+    case "fridge":
+      icon = (
+        <>
+          <rect x="12" y="3" width="40" height="58" rx="4" />
+          <path d="M12 25h40M20 10v8M20 32v8" />
+        </>
+      );
+      break;
+    case "microwave":
+      icon = (
+        <>
+          <rect x="5" y="12" width="54" height="40" rx="4" />
+          <rect x="11" y="18" width="34" height="28" rx="2" />
+          <path d="M51 21h3M51 27h3M51 33h3M51 39h3" />
+        </>
+      );
+      break;
+    case "vacuum":
+      icon = (
+        <>
+          <path d="M23 57h22M26 57l4-22h14l5 22M32 35l-5-16 8-8" />
+          <path d="M42 35h8l7-8" />
+          <circle cx="32" cy="47" r="4" />
+        </>
+      );
+      break;
+    case "toaster":
+      icon = (
+        <>
+          <rect x="8" y="20" width="48" height="34" rx="8" />
+          <path d="M19 20V13h26v7M21 29h22M52 30h4" />
+          <path d="M16 54v5M48 54v5" />
+        </>
+      );
+      break;
+    case "iron":
+      icon = (
+        <>
+          <path d="M10 45h42l-8-20H25l-15 20Z" />
+          <path d="M25 25l6-13h14l5 13M16 45h36M20 37h24" />
+        </>
+      );
+      break;
+  }
+
+  return (
+    <svg
+      className="h-9 w-9 shrink-0"
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {icon}
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <main className="boutique-page min-h-screen bg-blue-500 text-slate-900">
@@ -104,6 +198,72 @@ export default function Home() {
             display: none;
           }
         }
+
+        .appliance-row {
+          position: absolute;
+          left: 0;
+          right: 0;
+          overflow: hidden;
+          pointer-events: none;
+        }
+
+        .appliance-row-top {
+          top: 14%;
+        }
+
+        .appliance-row-bottom {
+          bottom: 14%;
+        }
+
+        .appliance-track {
+          display: flex;
+          width: 200%;
+          will-change: transform;
+        }
+
+        .appliance-track-ltr {
+          animation: appliance-ltr 17s linear infinite;
+        }
+
+        .appliance-track-rtl {
+          animation: appliance-rtl 23s linear infinite;
+        }
+
+        .appliance-group {
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          width: 50%;
+          flex-shrink: 0;
+          white-space: nowrap;
+          font-size: 1.75rem;
+          line-height: 1;
+        }
+
+        @keyframes appliance-ltr {
+          from {
+            transform: translateX(-50%);
+          }
+          to {
+            transform: translateX(0);
+          }
+        }
+
+        @keyframes appliance-rtl {
+          from {
+            transform: translateX(0);
+          }
+          to {
+            transform: translateX(-50%);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .appliance-track-ltr,
+          .appliance-track-rtl {
+            animation: none;
+          }
+        }
       `}</style>
 
       <section className="mx-auto max-w-3xl px-6 py-24">
@@ -146,6 +306,120 @@ export default function Home() {
           </svg>
           <span>Denis Boutique</span>
         </h1>
+        <div className="mt-6 w-full">
+          <div className="relative flex aspect-[2/1] items-center justify-center overflow-hidden rounded-2xl border border-emerald-500/30 bg-blue-300 text-center text-3xl font-bold text-slate-900 sm:text-4xl md:text-5xl">
+            <div
+              aria-hidden="true"
+              className="appliance-row appliance-row-top"
+            >
+              <div className="appliance-track appliance-track-ltr">
+                <div className="appliance-group">
+                  {appliances.map((type) => (
+                    <ApplianceIcon key={type} type={type} />
+                  ))}
+                </div>
+                <div className="appliance-group">
+                  {appliances.map((type) => (
+                    <ApplianceIcon key={type} type={type} />
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              className="appliance-row appliance-row-bottom"
+            >
+              <div className="appliance-track appliance-track-rtl">
+                <div className="appliance-group">
+                  {bottomAppliances.map((type) => (
+                    <ApplianceIcon key={type} type={type} />
+                  ))}
+                </div>
+                <div className="appliance-group">
+                  {bottomAppliances.map((type) => (
+                    <ApplianceIcon key={type} type={type} />
+                  ))}
+                </div>
+              </div>
+            </div>
+            <span className="sr-only">APMENAGEGROUP</span>
+            <span
+              aria-hidden="true"
+              className="inline-flex items-center"
+            >
+              APMENAGEGR
+              <svg
+                className="mx-[0.03em] inline-block h-[0.82em] w-[0.82em] shrink-0 align-[-0.08em]"
+                viewBox="0 0 64 64"
+                fill="none"
+                aria-hidden="true"
+              >
+                <g fill="currentColor">
+                  <rect x="27" y="1" width="10" height="14" rx="2" />
+                  <rect
+                    x="27"
+                    y="1"
+                    width="10"
+                    height="14"
+                    rx="2"
+                    transform="rotate(45 32 32)"
+                  />
+                  <rect
+                    x="27"
+                    y="1"
+                    width="10"
+                    height="14"
+                    rx="2"
+                    transform="rotate(90 32 32)"
+                  />
+                  <rect
+                    x="27"
+                    y="1"
+                    width="10"
+                    height="14"
+                    rx="2"
+                    transform="rotate(135 32 32)"
+                  />
+                  <rect
+                    x="27"
+                    y="1"
+                    width="10"
+                    height="14"
+                    rx="2"
+                    transform="rotate(180 32 32)"
+                  />
+                  <rect
+                    x="27"
+                    y="1"
+                    width="10"
+                    height="14"
+                    rx="2"
+                    transform="rotate(225 32 32)"
+                  />
+                  <rect
+                    x="27"
+                    y="1"
+                    width="10"
+                    height="14"
+                    rx="2"
+                    transform="rotate(270 32 32)"
+                  />
+                  <rect
+                    x="27"
+                    y="1"
+                    width="10"
+                    height="14"
+                    rx="2"
+                    transform="rotate(315 32 32)"
+                  />
+                  <circle cx="32" cy="32" r="22" />
+                </g>
+                <circle cx="32" cy="32" r="8" fill="#93c5fd" />
+              </svg>
+              UP
+            </span>
+          </div>
+        </div>
         <p className="mt-6 text-lg text-slate-900">
           Commandez vos produits préférés et payez par Mobile Money, en quelques clics.
         </p>
